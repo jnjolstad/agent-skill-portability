@@ -83,6 +83,22 @@ After that, `check` shows both skills visible to every harness.
 - Different copies are reported as conflicts and left untouched.
 - Skills that fail validation are not linked.
 
+## Pre-commit hook
+
+Blocks a commit when a staged change to a `SKILL.md` leaves the project with a validation error. Commits that touch no `SKILL.md` skip the check.
+
+Add to your project's `.pre-commit-config.yaml`:
+
+```yaml
+repos:
+  - repo: https://github.com/jnjolstad/agent-skill-portability
+    rev: v0.1.0   # pin a tag or commit; branch names are not updated after install
+    hooks:
+      - id: skillsync-check
+```
+
+Then run `pre-commit install` once. Tested locally with pre-commit 4.7.0: a commit with a mismatched skill name was blocked, the fixed commit passed, and an unrelated commit was skipped. The `v0.1.0` tag doesn't exist yet; it will exist only after a release.
+
 ## Tests
 
 ```
@@ -99,4 +115,4 @@ python3 -m unittest test_skillsync.py
 
 ## License
 
-No license is included yet. Until one is added, the code is visible but others have no permission to reuse it.
+MIT. See [LICENSE](LICENSE).
